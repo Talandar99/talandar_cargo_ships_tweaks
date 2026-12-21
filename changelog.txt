@@ -19,7 +19,6 @@ Date: 2026-12-21
       version. Boat also uses the new fuel category
   Changes:
     - Updated for Factorio 2.1
-    - Cargo ships now have separate fuel category.
     - changed default recipes: boat, cargo ship, oil tanker, floating
       electric pole, buoy and chain buoy
     - removed pirate ship integration. All changes related to it have been
