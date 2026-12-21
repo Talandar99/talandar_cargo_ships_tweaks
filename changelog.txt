@@ -7,8 +7,7 @@ Date: 2026-12-20
       it's difficult to balance all burner fuels if rocket fuel is taken. 
       Code for new fuel group use chemical fuel as baseline, and check if fuel
       value is 1000MJ per stack of items or lower. Which means it should
-      work with most of chemical fuels introduced by other mods. It's best
-      sollution I could figure for now. Maybe something 
+      work with most of chemical fuels introduced by other mods. 
     - fuel efficiency is doubled in comparison to vanilla. which means same
       amount of fuel will last 2 times longer.
     - cargo ship hull weight is reduced from 100000 to 50000. This makes
