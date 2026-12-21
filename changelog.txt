@@ -1,4 +1,32 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.0.0
+Date: 2026-12-20
+  Balancing:
+    - Cargo ships now have separate fuel category. This was done because rocket
+      fuel is about 10x stronger than solid fuel. Which means fuel value wise
+      it's difficult to balance all burner fuels if rocket fuel is taken. 
+      Code for new fuel group use chemical fuel as baseline, and check if fuel
+      value is 1000MJ per stack of items or lower. Which means it should
+      work with most of chemical fuels introduced by other mods. It's best
+      sollution I could figure for now. Maybe something 
+    - fuel efficiency is doubled in comparison to vanilla. which means same
+      amount of fuel will last 2 times longer.
+    - cargo ship hull weight is reduced from 100000 to 50000. This makes
+      burner ships using solid fuel accelerate equally fast as diesel cargo
+      ships using light oil, and brings solid fuel acceleration closer to
+      rocket fuel than in base cargo ships.
+    - boat hull weight is reduced from 5000 to 4000 and burner efficiency
+      is doubled, boat cargo space set to 40 slots for both car and water
+      version. Boat also uses the new fuel category
+  Changes:
+    - Updated for Factorio 2.1
+    - changed default recipes: boat, cargo ship, oil tanker, floating
+      electric pole, buoy and chain buoy
+    - removed pirate ship integration. All changes related to it have been
+      moved to `galleon` and `carbonellon`
+    - shores of caledus marked as incompatible
+    - AI slopforks of related mods marked as incompatible
+---------------------------------------------------------------------------------------------------
 Version: 0.8.0
 Date: 2026-07-15
   Changes:

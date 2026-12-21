@@ -1,7 +1,7 @@
 local ship = data.raw["locomotive"]["cargo_ship_engine"]
 ship.energy_source = ship.energy_source or {}
 --ship.energy_source.effectivity = 1
-ship.energy_source.effectivity = 1.5
+ship.energy_source.effectivity = 2
 ship.energy_source.fuel_inventory_size = 10
 
 -- oil rig
@@ -27,71 +27,51 @@ if data.raw["cargo-wagon"]["cargo_ship"] then
 end
 
 if data.raw["car"]["indep-boat"] then
-	data.raw["car"]["indep-boat"].inventory_size = 50
-	data.raw["car"]["indep-boat"].allow_remote_driving = true
-	data.raw["car"]["indep-boat"].equipment_grid = "medium-equipment-grid"
-	data.raw["car"]["indep-boat"].trash_inventory_size = 10
-	data.raw["car"]["indep-boat"].chunk_exploration_radius = 3
-	data.raw["car"]["indep-boat"].friction = 0.001
-	data.raw["car"]["indep-boat"].braking_power = "0.75MW"
-	--indep_boat.friction = 0.002/speed_modifier -- default speed_modifier is 1
+	data.raw["car"]["indep-boat"].inventory_size = 40
+	data.raw["car"]["indep-boat"].energy_source.effectivity = 2
 end
 
-if mods["pirateship"] then
-	-- remove buggy input from pirate ship mod
-	data:extend({
-		{
-			type = "custom-input",
-			name = "enter-pirate-ship",
-			key_sequence = "",
-			consuming = "none",
-		},
-	})
-	require("pirate-ship")
-	data.raw["recipe"]["pirateship"].ingredients = {
-		{ type = "item", name = "wood", amount = 100 },
-		{ type = "item", name = "iron-plate", amount = 10 },
-	}
-	data.raw["recipe"]["pirateship"].energy_required = 10
-	local t = data.raw["technology"]["Pirate_Ship"]
+if data.raw["cargo-wagon"]["boat"] then
+	data.raw["cargo-wagon"]["boat"].inventory_size = 40
+	data.raw["cargo-wagon"]["boat"].weight = 4000
+end
 
-	t.icon = "__talandar_cargo_ships_tweaks__/graphics/pirateship/pirateship_tech_icon.png"
-	t.icon_size = 256
-	t.effects = {
-		{ type = "unlock-recipe", recipe = "pirateship-cannonball" },
-	}
+if data.raw["locomotive"]["boat_engine"] then
+	data.raw["locomotive"]["boat_engine"].energy_source.effectivity = 2
 end
 
 -------------------------------------------------------------------------------
 -- oil rig
 -------------------------------------------------------------------------------
-data.raw["item"]["oil_rig"].weight = 1000 * kg
-if data.raw["mining-drill"]["oil_rig"] then
-	data.raw["mining-drill"]["oil_rig"].energy_usage = "120kW" -- was 750
-end
-local t = data.raw["technology"]["deep_sea_oil_extraction"]
-t.prerequisites = {
-	"oil-gathering",
-	"concrete",
-}
-
-t.unit = {
-	count = 300,
-	ingredients = {
-		{ "automation-science-pack", 1 },
-		{ "logistic-science-pack", 1 },
-	},
-	time = 30,
-}
-if data.raw["recipe"]["oil_rig"] then
-	data.raw["recipe"]["oil_rig"].ingredients = {
-		{ type = "item", name = "steel-plate", amount = 200 },
-		{ type = "item", name = "iron-gear-wheel", amount = 50 },
-		{ type = "item", name = "pipe", amount = 100 },
-		{ type = "item", name = "steam-engine", amount = 3 },
-		{ type = "item", name = "storage-tank", amount = 6 },
-		{ type = "item", name = "concrete", amount = 100 },
+if mods["cargo-ships-oil-rig"] then
+	data.raw["item"]["oil_rig"].weight = 1000 * kg
+	if data.raw["mining-drill"]["oil_rig"] then
+		data.raw["mining-drill"]["oil_rig"].energy_usage = "120kW" -- was 750
+	end
+	local t = data.raw["technology"]["deep_sea_oil_extraction"]
+	t.prerequisites = {
+		"oil-gathering",
+		"concrete",
 	}
+
+	t.unit = {
+		count = 300,
+		ingredients = {
+			{ "automation-science-pack", 1 },
+			{ "logistic-science-pack", 1 },
+		},
+		time = 30,
+	}
+	if data.raw["recipe"]["oil_rig"] then
+		data.raw["recipe"]["oil_rig"].ingredients = {
+			{ type = "item", name = "steel-plate", amount = 200 },
+			{ type = "item", name = "iron-gear-wheel", amount = 50 },
+			{ type = "item", name = "pipe", amount = 100 },
+			{ type = "item", name = "steam-engine", amount = 3 },
+			{ type = "item", name = "storage-tank", amount = 6 },
+			{ type = "item", name = "concrete", amount = 100 },
+		}
+	end
 end
 -------------------------------------------------------------------------------
 -- port
